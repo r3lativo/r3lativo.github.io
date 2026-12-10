@@ -14,8 +14,9 @@
     "ghcr.io/devcontainers/features/node:1": {}
   },
 
-  // install prettier + liquid plugin pinned in package.json
-  "postCreateCommand": "npm ci",
+  // install gems (must finish before postAttachCommand starts jekyll) and
+  // prettier + liquid plugin pinned in package.json
+  "postCreateCommand": "bundle install && npm ci",
 
   // Optionally: run jekyll serve automatically on container entering using the Docker entrypoint
   "postAttachCommand": "./bin/entry_point.sh",
