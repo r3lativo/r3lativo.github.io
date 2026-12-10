@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://r3lativo.github.io/sitemap.xml
