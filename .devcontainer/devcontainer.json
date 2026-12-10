@@ -9,8 +9,13 @@
     "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
       "packages": "build-essential,imagemagick,inotify-tools,jupyter-nbconvert,procps,ruby-full,zlib1g-dev"
     },
-    "ghcr.io/devcontainers-extra/features/prettier:1.0.2": {}
+    // node/npm for prettier (installed from package.json below); the devcontainers-extra
+    // prettier feature is broken (its install script references a missing version-resolution.sh)
+    "ghcr.io/devcontainers/features/node:1": {}
   },
+
+  // install prettier + liquid plugin pinned in package.json
+  "postCreateCommand": "npm ci",
 
   // Optionally: run jekyll serve automatically on container entering using the Docker entrypoint
   "postAttachCommand": "./bin/entry_point.sh",
@@ -21,7 +26,7 @@
       "settings": {
         // use prettier code formatter as default formatter
         "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "prettier.configPath": ".prettierrc",
+        "prettier.configPath": ".prettierrc.yaml",
         "editor.formatOnSave": true
       }
     }
